@@ -1,32 +1,25 @@
-// Mobile menu
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
 menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("active");
+  navLinks.classList.toggle("open");
 });
 
 document.querySelectorAll(".nav-links a").forEach((link) => {
   link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
+    navLinks.classList.remove("open");
   });
 });
-
-// Fade-in animation on scroll
-const animatedItems = document.querySelectorAll(".fade-in");
 
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
       }
     });
   },
-  {
-    threshold: 0.16,
-  }
+  { threshold: 0.12 }
 );
 
-animatedItems.forEach((item) => observer.observe(item));
+document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
